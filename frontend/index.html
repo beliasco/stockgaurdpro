@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StockGuardPro - Secure Stock Control System</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="app">
+        <!-- Loading Screen -->
+        <div id="loading-screen" class="loading-screen">
+            <div class="loading-content">
+                <div class="logo-container">
+                    <i class="fas fa-shield-alt"></i>
+                    <h1>StockGuardPro</h1>
+                </div>
+                <div class="loading-spinner"></div>
+                <p>Loading secure stock control system...</p>
+            </div>
+        </div>
+
+        <!-- Login Screen -->
+        <div id="login-screen" class="screen hidden">
+            <div class="login-container">
+                <div class="login-card">
+                    <div class="logo">
+                        <i class="fas fa-shield-alt"></i>
+                        <h1>StockGuardPro</h1>
+                        <p class="tagline">Secure Stock Control & Workforce Management</p>
+                    </div>
+
+                    <!-- Company Login Step -->
+                    <div id="company-login-step" class="login-step">
+                        <h2>Company Access</h2>
+                        <p>Enter your company credentials to continue</p>
+                        <form id="company-login-form">
+                            <div class="form-group">
+                                <label for="company-name">Company Name</label>
+                                <div class="input-icon">
+                                    <i class="fas fa-building"></i>
+                                    <input type="text" id="company-name" placeholder="Enter company name" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="company-password">Company Password</label>
+                                <div class="input-icon">
+                                    <i class="fas fa-lock"></i>
+                                    <input type="password" id="company-password" placeholder="Enter password" required>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-block">
+                                <i class="fas fa-arrow-right"></i> Continue
+                            </button>
+                        </form>
+                        <div class="login-footer">
+                            <p>New company? <a href="#" id="show-register">Register here</a></p>
+                        </div>
+                    </div>
+
+                    <!-- User Login Step -->
+                    <div id="user-login-step" class="login-step hidden">
+                        <h2>User Login</h2>
+                        <p id="selected-company-display">Company: <span></span></p>
+                        <form id="user-login-form">
+                            <div class="form-group">
+                                <label for="user-email">Email</label>
+                                <div class="input-icon">
+                                    <i class="fas fa-envelope"></i>
+                                    <input type="email" id="user-email" placeholder="Enter email" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="user-password">Password</label>
+                                <div class="input-icon">
+                                    <i class="fas fa-lock"></i>
+                                    <input type="password" id="user-password" placeholder="Enter password" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Role</label>
+                                <div class="role-selector">
+                                    <button type="button" class="role-btn active" data-role="employer">
+                                        <i class="fas fa-user-tie"></i> Employer
+                                    </button>
+                                    <button type="button" class="role-btn" data-role="employee">
+                                        <i class="fas fa-user"></i> Employee
+                                    </button>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-block">
+                                <i class="fas fa-sign-in-alt"></i> Login
+                            </button>
+                        </form>
+                        <button id="back-to-company" class="btn btn-text">
+                            <i class="fas fa-arrow-left"></i> Back to company login
+                        </button>
+                    </div>
+
+                    <!-- Registration Step -->
+                    <div id="register-step" class="login-step hidden">
+                        <h2>Register Company</h2>
+                        <form id="register-form">
+                            <div class="form-group">
+                                <label for="reg-company-name">Company Name</label>
+                                <input type="text" id="reg-company-name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="reg-email">Company Email</label>
+                                <input type="email" id="reg-email" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="reg-phone">Phone Number</label>
+                                <input type="tel" id="reg-phone" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="reg-password">Password</label>
+                                <input type="password" id="reg-password" required minlength="6">
+                            </div>
+                            <div class="form-group">
+                                <label for="reg-address">Address</label>
+                                <textarea id="reg-address" rows="2"></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-block">
+                                <i class="fas fa-check"></i> Register Company
+                            </button>
+                        </form>
+                        <button id="back-to-login" class="btn btn-text">
+                            <i class="fas fa-arrow-left"></i> Back to login
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Dashboard -->
+        <div id="main-dashboard" class="screen hidden">
+            <!-- Sidebar -->
+            <aside class="sidebar" id="sidebar">
+                <div class="sidebar-header">
+                    <i class="fas fa-shield-alt"></i>
+                    <span class="sidebar-title">StockGuardPro</span>
+                </div>
+
+                <nav class="sidebar-nav">
+                    <div class="nav-section">
+                        <p class="nav-label">Main</p>
+                        <a href="#dashboard" class="nav-link active" data-page="dashboard">
+                            <i class="fas fa-tachometer-alt"></i>
+                            <span>Dashboard</span>
+                        </a>
+                    </div>
+
+                    <div class="nav-section" id="ai-nav">
+                        <p class="nav-label">AI Assistant</p>
+                        <a href="#ai" class="nav-link" data-page="ai">
+                            <i class="fas fa-robot"></i>
+                            <span>AI Assistant</span>
+                            <span class="badge" style="background: var(--primary-color);">NEW</span>
+                        </a>
+                    </div>
+
+                    <div class="nav-section" id="stock-nav">
+                        <p class="nav-label">Stock Control</p>
+                        <a href="#inventory" class="nav-link" data-page="inventory">
+                            <i class="fas fa-boxes"></i>
+                            <span>Inventory</span>
+                        </a>
+                        <a href="#withdrawals" class="nav-link" data-page="withdrawals">
+                            <i class="fas fa-dolly"></i>
+                            <span>Withdrawals</span>
+                        </a>
+                        <a href="#receipts" class="nav-link" data-page="receipts">
+                            <i class="fas fa-receipt"></i>
+                            <span>Receipts</span>
+                        </a>
+                        <a href="#low-stock" class="nav-link" data-page="low-stock">
+                            <i class="fas fa-exclamation-triangle"></i>
+                            <span>Low Stock</span>
+                        </a>
+                    </div>
+
+                    <div class="nav-section" id="hr-nav">
+                        <p class="nav-label">Workforce</p>
+                        <a href="#attendance" class="nav-link" data-page="attendance">
+                            <i class="fas fa-fingerprint"></i>
+                            <span>Attendance</span>
+                        </a>
+                        <a href="#salary" class="nav-link" data-page="salary">
+                            <i class="fas fa-money-bill-wave"></i>
+                            <span>Salary</span>
+                        </a>
+                        <a href="#employees" class="nav-link" data-page="employees">
+                            <i class="fas fa-users"></i>
+                            <span>Employees</span>
+                        </a>
+                    </div>
+
+                    <div class="nav-section" id="communication-nav">
+                        <p class="nav-label">Communication</p>
+                        <a href="#messages" class="nav-link" data-page="messages">
+                            <i class="fas fa-envelope"></i>
+                            <span>Messages</span>
+                            <span class="badge" id="msg-badge">0</span>
+                        </a>
+                    </div>
+
+                    <div class="nav-section" id="admin-nav">
+                        <p class="nav-label">Administration</p>
+                        <a href="#audit" class="nav-link" data-page="audit">
+                            <i class="fas fa-clipboard-list"></i>
+                            <span>Audit Trail</span>
+                        </a>
+                        <a href="#settings" class="nav-link" data-page="settings">
+                            <i class="fas fa-cog"></i>
+                            <span>Settings</span>
+                        </a>
+                    </div>
+                </nav>
+
+                <div class="sidebar-footer">
+                    <div class="user-info">
+                        <div class="user-avatar">
+                            <i class="fas fa-user-circle"></i>
+                        </div>
+                        <div class="user-details">
+                            <p class="user-name" id="sidebar-user-name">User</p>
+                            <p class="user-role" id="sidebar-user-role">Role</p>
+                        </div>
+                    </div>
+                    <button id="logout-btn" class="btn btn-logout">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </button>
+                </div>
+            </aside>
+
+            <!-- Main Content -->
+            <main class="main-content">
+                <!-- Top Bar -->
+                <header class="top-bar">
+                    <button id="sidebar-toggle" class="btn btn-icon">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <div class="top-bar-title">
+                        <h2 id="page-title">Dashboard</h2>
+                    </div>
+                    <div class="top-bar-actions">
+                        <div class="search-bar">
+                            <i class="fas fa-search"></i>
+                            <input type="text" placeholder="Search..." id="global-search">
+                        </div>
+                        <button class="btn btn-icon notification-btn">
+                            <i class="fas fa-bell"></i>
+                            <span class="badge" id="notif-badge">0</span>
+                        </button>
+                        <div class="company-badge">
+                            <i class="fas fa-building"></i>
+                            <span id="company-name-display">Company</span>
+                        </div>
+                    </div>
+                </header>
+
+                <!-- Page Content Container -->
+                <div id="page-content" class="page-content">
+                    <!-- Dynamic content loaded here -->
+                </div>
+            </main>
+        </div>
+
+        <!-- Toast Notifications -->
+        <div id="toast-container" class="toast-container"></div>
+
+        <!-- Modal Container -->
+        <div id="modal-container" class="modal-container hidden">
+            <div class="modal-overlay"></div>
+            <div class="modal-content" id="modal-content"></div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/config.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/pages/dashboard.js"></script>
+    <script src="js/pages/ai.js"></script>
+    <script src="js/pages/inventory.js"></script>
+    <script src="js/pages/withdrawals.js"></script>
+    <script src="js/pages/receipts.js"></script>
+    <script src="js/pages/attendance.js"></script>
+    <script src="js/pages/salary.js"></script>
+    <script src="js/pages/employees.js"></script>
+    <script src="js/pages/messages.js"></script>
+    <script src="js/pages/audit.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
